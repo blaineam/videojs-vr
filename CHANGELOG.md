@@ -1,3 +1,11 @@
+## Unreleased
+
+### Security
+
+* CI/Release workflows: third-party actions pinned to commit SHAs, default `permissions: contents: read`, `persist-credentials: false` on checkout, `softprops/action-gh-release` upgraded v1 to v3.0.5.
+* Removed `follow-redirects` from runtime `dependencies` (unused by the plugin; it only came in transitively via dev tooling). The patched version is now enforced via `overrides`. `npm audit --omit=dev` reports 0 vulnerabilities.
+* Added `SECURITY.md`, Dependabot config and `SECURITY-AUDIT.md`.
+
 <a name="3.4.0"></a>
 # [3.4.0](https://github.com/blaineam/videojs-vr/compare/v3.3.0...v3.4.0) (2026-10-13)
 
