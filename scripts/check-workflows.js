@@ -11,7 +11,7 @@ const fail = (m) => {
 for (const f of fs.readdirSync(dir)) {
   const s = fs.readFileSync(path.join(dir, f), 'utf8');
 
-  for (const m of s.matchAll(/uses:\s*(\S+)/g)) {
+  for (const m of s.matchAll(/^\s*(?:-\s*)?uses:\s*(\S+)/gm)) {
     if (!/@[0-9a-f]{40}\b/.test(m[1])) {
       fail(`${f}: ${m[1]} is not SHA-pinned`);
     }
@@ -28,7 +28,7 @@ const rel = fs.readFileSync(path.join(dir, 'release.yml'), 'utf8');
 if (!/merge-base --is-ancestor/.test(rel)) {
   fail('release.yml: missing on-main guard');
 }
-if (!/package\.json/.test(rel)) {
+if (!/GITHUB_REF_NAME[\s\S]*package\.json|package\.json[\s\S]*"v\$v" != "\$GITHUB_REF_NAME"/.test(rel)) {
   fail('release.yml: missing version/tag guard');
 }
 if (!fs.existsSync(path.join(__dirname, '..', '.github', 'CODEOWNERS'))) {
