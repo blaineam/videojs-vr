@@ -1,0 +1,5 @@
+# Changes to CI/release workflows and publishing config need owner review.
+/.github/ @blaineam
+/package.json @blaineam
+/package-lock.json @blaineam
+/scripts/ @blaineam

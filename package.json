@@ -27,7 +27,7 @@
     "build:css": "sass --no-source-map src/plugin.scss dist/videojs-vr.css",
     "build:lang": "vjslang --dir dist/lang",
     "clean": "shx rm -rf ./dist ./test/dist && shx mkdir -p ./dist ./test/dist",
-    "lint": "vjsstandard",
+    "lint": "vjsstandard && node scripts/check-workflows.js",
     "prepublishOnly": "npm-run-all build-prod && vjsverify --skip-require --verbose --skip-syntax",
     "start": "npm-run-all -p server watch",
     "server": "karma start scripts/karma.conf.js --singleRun=false --auto-watch",

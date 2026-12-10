@@ -26,7 +26,11 @@
 - Dev-only advisories (glob via shelljs/shx/@videojs/generator-helpers; ~33 moderate/high in build tooling, no upstream fix). Not shipped in the bundle.
 - `dist/` is committed intentionally for direct browser usage.
 
-## Owner action required
+## Follow-up closed 2026-12-10
+- Release workflow now refuses tags not on main or not matching package.json; `npm publish --ignore-scripts`; Node 22; CODEOWNERS for workflows/package files; `scripts/check-workflows.js` (run by lint) fails on unpinned actions or missing guards.
+- Remaining outside the repo (needs owner login on npmjs.com): switch to npm trusted publishing and drop NPM_TOKEN.
+
+## Owner action required (superseded above)
 - Consider enabling branch protection and requiring a reviewer on `.github/workflows/release.yml` changes.
 - Consider scoping the npm token to this package, or switching to npm trusted publishing (OIDC) and dropping `NPM_TOKEN`.
 - Workflows use Node 20.x (EOL); bump when convenient.
