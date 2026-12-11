@@ -79,10 +79,13 @@ jobs:
       - name: Build production bundle
         run: npm run build-prod
 
+      # Trusted publishing (OIDC): no long-lived npm token. Needs npm >= 11.5.1,
+      # and a Trusted Publisher configured on npmjs.com for this repo + release.yml.
+      - name: Upgrade npm for trusted publishing
+        run: npm install -g npm@^11.5.1 && npm --version
+
       - name: Publish to npm
         run: npm publish --provenance --access public --ignore-scripts
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
