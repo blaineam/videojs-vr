@@ -3,6 +3,7 @@
 
 ### Security
 
+* Dev tooling only: forced `unzipper` to `>=0.12.5` via `overrides` (zip-slip in the BrowserStack tunnel helper pulled in by the Karma config). Nothing in the published package is affected.
 * Releases now publish to npm through trusted publishing (OIDC) with provenance. There is no long-lived npm token in CI. The release workflow also refuses tags that are not on `main` or do not match the `package.json` version.
 
 * CI/Release workflows: third-party actions pinned to commit SHAs, default `permissions: contents: read`, `persist-credentials: false` on checkout, `softprops/action-gh-release` upgraded v1 to v3.0.5.
