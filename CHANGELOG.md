@@ -1,6 +1,9 @@
-## Unreleased
+<a name="3.4.1"></a>
+## [3.4.1](https://github.com/blaineam/videojs-vr/compare/v3.4.0...v3.4.1) (2026-12-13)
 
 ### Security
+
+* Releases now publish to npm through trusted publishing (OIDC) with provenance. There is no long-lived npm token in CI. The release workflow also refuses tags that are not on `main` or do not match the `package.json` version.
 
 * CI/Release workflows: third-party actions pinned to commit SHAs, default `permissions: contents: read`, `persist-credentials: false` on checkout, `softprops/action-gh-release` upgraded v1 to v3.0.5.
 * Removed `follow-redirects` from runtime `dependencies` (unused by the plugin; it only came in transitively via dev tooling). The patched version is now enforced via `overrides`. `npm audit --omit=dev` reports 0 vulnerabilities.
